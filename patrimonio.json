@@ -1,0 +1,5 @@
+[
+    {"id_equipamento": 1, "equipamento": "teclado", "patrimonio":"197563","setor":"controladoria","ano_aquisicao":2025},
+    {"id_equipamento": 2, "equipamento": "monitor", "patrimonio": "204318", "setor": "financeiro", "ano_aquisicao": 2024},
+    {"id_equipamento": 3, "equipamento": "mouse", "patrimonio": "189042", "setor": "recursos humanos", "ano_aquisicao": 2023}
+]
