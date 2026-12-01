@@ -38,7 +38,7 @@ def cadastrar_item(lista_dados): #Função que cria novos itens a lista de patri
             
     if novo_patrimonio == False:
         print(f"Patrimonio informado ja cadastro no ID: {id_eqp}")
-        return None
+        return False
     else:
         eqp = input("Informe o nome do equipamento a ser cadastrado (Ex. monitor, teclado, gabinete, etc...): ")
         sto = input("Informe o setor do equipamento a ser cadastrado: ") 
@@ -75,3 +75,164 @@ def listar_itens(lista_dados): #Função que exibe a lista de equipamentos cadas
     else:
         print("Lista vazia.")
     print(linha)
+
+def atualizar_item(lista_dados): #Função que atualiza os dados de um equipamento na lista
+    listar_itens(lista_dados)
+    if lista_dados:
+        renovar = ""
+        try:
+            id_atualizar = int(input("Informe o ID do equipamento que deseja alterar na lista: "))
+        except ValueError:
+            print("[ERRO DE VALOR] Você precisa informar apenas números inteiros.")
+        except IndexError:
+            print("[ERRO DE INDEX] O ID informado não existe na lista.")
+        else:
+            for elem in lista_dados:
+                if id_atualizar == elem['id_equipamento']:
+                    print(f"Equipamento com ID {id_atualizar} encontrado!")
+
+                    while renovar != "2" and renovar != "nao":
+                        print("\nInforme qual dado do equipamento desaja alterar:\n1. Tipo de Equipamento\n" \
+                        "2. Patrimônio\n3. Setor\n4. Ano de aquisição")
+                        try:
+                            opcao = int(input("Escolha uma opção: "))
+                        except ValueError:
+                            print("[ERRO DE VALOR] Você precisa informar apenas números inteiros.")
+                        else:
+                            match opcao:
+                                case 1:
+                                    novo_equipamento = input("Informe o novo tipo de equipamento: ")
+                                    elem['equipamento'] = novo_equipamento
+                                    print("Tipo de equipamento atualizado com sucesso!")
+                                case 2:
+                                    novo_patrimonio = input("Informe o novo patrimônio: ")
+                                    for e in lista_dados:
+                                        if novo_patrimonio == e['patrimonio']:
+                                            print(f"Patrimônio informado ja cadastro no ID: {e['id_equipamento']}")
+                                            cadastrado = True
+                                            break
+                                    if not cadastrado:
+                                        elem['patrimonio'] = novo_patrimonio
+                                        print("Patrimônio atualizado com sucesso!")
+                                case 3:
+                                    novo_setor = input("Informe o novo setor: ")
+                                    elem['setor'] = novo_setor
+                                    print("Setor atualizado com sucesso!")
+                                case 4:
+                                    try:
+                                        novo_ano_aquisicao = int(input("Informe o novo ano de aquisição (YYYY): "))
+                                    except ValueError:
+                                        print("[ERRO DE VALOR] Você precisa informar apenas números inteiros.")
+                                        continue
+                                    else:
+                                        elem['ano_aquisicao'] = novo_ano_aquisicao
+                                        print("Ano de aquisição atualizado com sucesso!")
+                                case _:
+                                    print("[OPÇÃO INVÁLIDA] Escolha uma das opções dentro do menu.")
+                            while True:
+                                print("\nDeseja alterar mais algum dado do equipamento?\n1. Sim\n2. Não")
+                                renovar = input("Escolha uma opção: ").lower().replace("ã", "a")
+                                if renovar == "1" or renovar == "sim":
+                                    break
+                                elif renovar == "2" or renovar == "nao":
+                                    print("Alterações finalizadas com sucesso!")
+                                    break
+                                else:
+                                    print("[OPÇÃO INVÁLIDA] Escolha uma das opções dentro do menu.")
+        return lista_dados
+    else:
+        print("Não há equipamentos para atualizar.")
+        return lista_dados
+
+def deletar_item(lista_dados): #Função que deleta um equipamento da lista
+    listar_itens(lista_dados)
+    if lista_dados:
+        try:
+            id_deletar = int(input("Informe o ID do equipamento que deseja deletar da lista: "))
+        except ValueError:
+            print("[ERRO DE VALOR] Você precisa informar apenas números inteiros.")
+        except IndexError:
+            print("[ERRO DE INDEX] O ID informado não existe na lista.")
+        else:
+            for elem in lista_dados:
+                if id_deletar == elem['id_equipamento']:
+                    lista_dados.remove(elem)
+                    print(f"Equipamento com ID {id_deletar} deletado com sucesso!")
+                    break
+        finally:
+            print("Operação de deleção finalizada [RECOMENDADOS VERIFICAR A LISTA].")
+        return lista_dados
+    else:
+        print("Não há equipamentos para deletar.")
+        return lista_dados
+
+def exibir_menu_busca(elem):
+    print(f"ID equipamento: {elem['id_equipamento']}")
+    print(f"Tipo de Equipamento: {elem['equipamento']}")
+    print(f"Patrimônio: {elem['patrimonio']}")
+    print(f"Setor: {elem['setor']}")
+    print(f"Ano de aquisição: {elem['ano_aquisicao']}")
+
+def buscar_item(lista_dados): #Função que busca um equipamento na lista
+    if lista_dados:
+        busca = False
+        print("Essa função serve para buscar um equipamento na lista de patrimonios cadastrados.")
+        print("Escolha qual das opções deseja buscar:\n1. ID do equipamento\n2. Tipo de equipamento\n" \
+        "3. Patrimônio\n4. Setor\n5. Ano de aquisição")
+        escolha = int(input("Escolha uma opção: "))
+        match escolha:
+            case 1:
+                id_buscar = int(input("Informe o ID do equipamento que deseja buscar: "))
+                for elem in lista_dados:
+                    if id_buscar == elem['id_equipamento']:
+                        print(f"Equipamento com ID {id_buscar} encontrado!\n")
+                        exibir_menu_busca(elem)
+                        busca = True
+                        break
+                if not busca:
+                    print(f"Equipamento com ID {id_buscar} não encontrado.")
+
+            case 2:
+                tipo_buscar = input("Informe o tipo de equipamento que deseja buscar: ").lower().replace("ã", "a").replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ô", "o").replace("õ", "o").replace("ú", "u").strip()
+                for elem in lista_dados:
+                    if tipo_buscar == elem['equipamento'].lower().replace("ã", "a").replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ô", "o").replace("õ", "o").replace("ú", "u").strip():
+                        print(f"Equipamento do tipo {tipo_buscar} encontrado!")
+                        exibir_menu_busca(elem)
+                        busca = True
+                if not busca:
+                    print(f"Equipamento do tipo {tipo_buscar} não encontrado.")
+                    
+            case 3:
+                patrimonio_buscar = input("Informe o patrimônio do equipamento que deseja buscar: ")
+                for elem in lista_dados:
+                    if patrimonio_buscar == elem['patrimonio']:
+                        print(f"Equipamento com patrimônio {patrimonio_buscar} encontrado!")
+                        exibir_menu_busca(elem)
+                        busca = True
+                        break
+                if not busca:
+                    print(f"Equipamento com patrimônio {patrimonio_buscar} não encontrado.")
+                    
+            case 4:
+                setor_buscar = input("Informe o setor do equipamento que deseja buscar: ").lower().replace("ã", "a").replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ô", "o").replace("õ", "o").replace("ú", "u").strip()
+                for elem in lista_dados:
+                    if setor_buscar == elem['setor'].lower().replace("ã", "a").replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ô", "o").replace("õ", "o").replace("ú", "u").strip():
+                        print(f"Equipamento do setor {setor_buscar} encontrado!")
+                        exibir_menu_busca(elem)
+                        busca = True
+                if not busca:
+                    print(f"Equipamento do setor {setor_buscar} não encontrado.")
+
+            case 5:
+                ano_buscar = int(input("Informe o ano de aquisição do equipamento que deseja buscar: "))
+                for elem in lista_dados:
+                    if ano_buscar == elem['ano_aquisicao']:
+                        print(f"Equipamento do ano {ano_buscar} encontrado!")
+                        exibir_menu_busca(elem)
+                        busca = True
+                if not busca:
+                    print(f"Equipamento do ano {ano_buscar} não encontrado.")         
+    else:
+        print("Não há equipamentos para buscar.")
+
+def salvar_dados(lista_dados): #Função que salva os dados no arquivo

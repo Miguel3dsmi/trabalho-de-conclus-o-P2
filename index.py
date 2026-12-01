@@ -20,19 +20,27 @@ while True:
             case 1:
                 print("Você escolheu adicionar um novo equipamento à lista!\n")
                 novo_patrimonio = biblioteca.cadastrar_item(lista_patrimonio)
-                lista_patrimonio.append(novo_patrimonio)
-                #novo_patrimonio = biblioteca.cadastrar_item(lista_vazia)
-                #lista_vazia.append(novo_patrimonio)
+                if novo_patrimonio is not False:
+                    lista_patrimonio.append(novo_patrimonio)
+                '''novo_patrimonio = biblioteca.cadastrar_item(lista_vazia)
+                if novo_patrimonio is not False:
+                    lista_vazia.append(novo_patrimonio)'''
             case 2:
                 print("Você escolheu ver a lista de equipamentos!\n")
                 biblioteca.listar_itens(lista_patrimonio)
                 #biblioteca.listar_itens(lista_vazia)
             case 3:
                 print("Você escolheu atualizar um equipamento!\n")
+                lista_patrimonio = biblioteca.atualizar_item(lista_patrimonio)
+                #lista_vazia = biblioteca.atualizar_item(lista_vazia)
             case 4:
                 print("Você escolheu remover um equipamento da lista!\n")
+                lista_patrimonio = biblioteca.deletar_item(lista_patrimonio)
+                #lista_vazia = biblioteca.deletar_item(lista_vazia)
             case 5:
                 print("Você escolheu procurar um equipamento na lista!\n")
+                biblioteca.buscar_item(lista_patrimonio)
+                #biblioteca.buscar_item(lista_vazia)
             case 0:
                 print("Você escolheu encerrar o programa!\nAguarde...")
                 break
