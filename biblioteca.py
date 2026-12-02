@@ -45,8 +45,8 @@ def cadastrar_item(lista_dados): #Função que cria novos itens a lista de patri
         sto = input("Informe o setor do equipamento a ser cadastrado: ") 
         while True:
             try:
-                ano = int(input("Informe o ano de aquisição do equipamento a ser cadastrado: ").strip())
-                if len(str(ano)) > 4 and (ano > ano_atual or ano < 1000):
+                a_a = int(input("Informe o ano de aquisição do equipamento a ser cadastrado: ").strip())
+                if len(str(a_a)) > 4 and (a_a > ano_atual or a_a < 1000):
                     print("Informe um ano com no máximo 4 caracteres.")
                     continue    
             except ValueError:
