@@ -19,5 +19,19 @@
         "patrimonio": "189042",
         "setor": "recursos humanos",
         "ano_aquisicao": 2023
+    },
+    {
+        "id_equipamento": 4,
+        "equipamento": "Gabinete",
+        "patrimonio": "197519",
+        "setor": "Financeiro",
+        "ano_aquisicao": 2020
+    },
+    {
+        "id_equipamento": 5,
+        "equipamento": "mesa",
+        "patrimonio": "1972172",
+        "setor": "recursos humanos",
+        "ano_aquisicao": 2021
     }
 ]
